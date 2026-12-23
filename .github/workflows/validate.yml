@@ -35,11 +35,6 @@ jobs:
           python -m py_compile lambda_soar/*.py tests/*.py
           python scripts/validate_repository.py
 
-      - name: Record Linux checksums (temporary)
-        run: |
-          terraform -chdir=terraform providers lock -platform=linux_amd64 -platform=darwin_arm64 -platform=darwin_amd64 -platform=windows_amd64
-          git diff -- terraform/.terraform.lock.hcl
-
       - name: Validate Terraform
         run: |
           terraform -chdir=terraform fmt -check -recursive
